@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols, ranked</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header class="head">
+  <div class="head__brand">
+    <span class="mark" aria-hidden="true">TR</span>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="lede">Protocols the sealed DeFiLlama snapshot records with no token, ranked by the value a
+        token could carry if the record stayed as it is today. Diamonds that do not trade yet.</p>
+    </div>
+  </div>
+  <ul class="facts" id="facts"></ul>
+</header>
+
+<section class="bar" aria-label="Controls">
+  <label class="field">
+    <span class="field__label">Search</span>
+    <input id="q" type="search" placeholder="protocol, category or chain" autocomplete="off" spellcheck="false">
+  </label>
+  <label class="field">
+    <span class="field__label">Category</span>
+    <select id="cat"><option value="">All categories</option></select>
+  </label>
+  <label class="toggle">
+    <input id="watch-only" type="checkbox">
+    <span>Watchlist only</span>
+  </label>
+  <p class="checksum" id="checksum" role="status" aria-live="polite"></p>
+</section>
+
+<main class="board-wrap">
+  <table class="board" id="board">
+    <thead>
+      <tr>
+        <th scope="col" class="num" data-key="rank" aria-sort="ascending">#</th>
+        <th scope="col" data-key="name">Protocol</th>
+        <th scope="col" data-key="category">Category</th>
+        <th scope="col" class="num" data-key="chain_count">Chains</th>
+        <th scope="col" class="num" data-key="tvl_usd">TVL</th>
+        <th scope="col" class="num" data-key="change_7d">7d change</th>
+        <th scope="col" class="num" data-key="age_days">Age (no token)</th>
+        <th scope="col" class="num" data-key="implied_value_usd">Implied value</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="empty" id="empty" hidden>Nothing matches this filter. Clear the search or choose another category.</p>
+</main>
+
+<details class="setaside" id="setaside">
+  <summary>Protocols whose token already trades — set aside, never ranked (<span id="live-count">0</span>)</summary>
+  <p class="sub">Their record carries a market cap and a CoinGecko id, so the radar shows the market's own
+    value, not the model's. They sit apart from the board above.</p>
+  <ul class="live" id="live"></ul>
+</details>
+
+<aside class="drawer" id="drawer" hidden aria-label="Protocol detail">
+  <button class="drawer__close" id="drawer-close" type="button">Close</button>
+  <div id="drawer-body"></div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+
+<footer class="foot">
+  <p>Implied value is this dashboard's own claim, not make.fun's, and it predicts no token's issue.
+    Snapshot <span id="foot-asof"></span>.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

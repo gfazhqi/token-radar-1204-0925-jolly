@@ -1,0 +1,6 @@
+# The board, data.js and dossier are rebuilt at scoring time from main.ts; do not ship them.
+output/
+out/
+out2/
+out3/
+build_brief.txt
