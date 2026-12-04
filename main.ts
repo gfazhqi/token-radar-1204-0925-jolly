@@ -27,7 +27,10 @@ function arg(name: string, fallback: string): string {
   return eq === undefined ? fallback : eq.slice(name.length + 3);
 }
 
-const inputArg = arg('input', '/input');
+// The sealed snapshot ships with the kit, not with this repository: commit no copy of the input
+// data the program reads from the path the rules give. Prefer the rules' own /input, then the
+// kit path the caller passes with --input, then $MAKEFUN_SNAPSHOT.
+const inputArg = arg('input', existsSync('/input/snapshot.json') ? '/input' : (process.env.MAKEFUN_SNAPSHOT ?? '/input'));
 const inputFile = inputArg.endsWith('.json') ? inputArg : join(inputArg, 'snapshot.json');
 if (!existsSync(inputFile)) {
   process.stderr.write(`token radar: no snapshot at ${inputFile}: pass --input <snapshot.json|directory>\n`);
